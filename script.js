@@ -25,23 +25,38 @@ function render() {
 
   todos.forEach(todo => {
     const li = document.createElement("li");
+    li.className =
+      "flex items-center justify-between bg-gray-100 px-3 py-2 rounded-lg";
 
+    // Task text
     const span = document.createElement("span");
     span.textContent = todo.text;
-    span.className = "task-text";
-    if (todo.completed) span.classList.add("completed");
+    span.className = "flex-1 cursor-pointer";
+
+    if (todo.completed) {
+      span.classList.add("line-through", "opacity-50");
+    }
 
     span.addEventListener("click", () => toggleComplete(todo.id));
 
+    // Actions container
     const actions = document.createElement("div");
-    actions.className = "actions";
+    actions.className = "flex gap-2 ml-3";
 
+    // Edit button
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
+    editBtn.className =
+      "bg-yellow-400 hover:bg-yellow-500 text-white px-2 py-1 rounded transition";
+
     editBtn.addEventListener("click", () => editTodo(todo.id));
 
+    // Delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
+    deleteBtn.className =
+      "bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded transition";
+
     deleteBtn.addEventListener("click", () => deleteTodo(todo.id));
 
     actions.append(editBtn, deleteBtn);
@@ -109,14 +124,13 @@ input.addEventListener("keypress", e => {
   if (e.key === "Enter") addTodo();
 });
 
-// Sync many tabs at the same time
+// Multi-tab sync
 window.addEventListener("storage", (e) => {
   if (e.key === "todos") {
-    todos = JSON.parse(e.newValue);
+    todos = JSON.parse(e.newValue) || [];
     render();
   }
 });
-
 
 // Initial render
 render();
