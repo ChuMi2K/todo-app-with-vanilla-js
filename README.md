@@ -31,7 +31,6 @@ todo-app-with-vanilla-js/
 │
 ├── index.html
 ├── script.js
-├── style.css
 ├── assets/
 │   └── Preview.png
 └── README.md
